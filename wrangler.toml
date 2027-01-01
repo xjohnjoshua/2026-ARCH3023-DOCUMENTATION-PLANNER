@@ -1,0 +1,7 @@
+name = "2026-arch3023-documentation-planner"
+compatibility_date = "2026-11-13"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./public"

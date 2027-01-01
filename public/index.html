@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ARCH 3023 · Documentation planner</title>
+  <link rel="stylesheet" href="arch3023-planner.css">
+  <script defer src="arch3023-sheets.js"></script>
+  <script defer src="arch3023-drawings.js"></script>
+  <script defer src="arch3023-planner.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <div><div class="eyebrow">ARCH 3023 / FALL 2026</div><h1>Documentation planner</h1><p>500 MacPherson Avenue · Student residence</p></div>
+      <button class="text-button" id="sources-open">Method &amp; references ↗</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="weeks" id="weeks" role="group" aria-label="Production weeks"></div>
+    <section class="milestone" aria-labelledby="phase-title">
+      <div><div class="eyebrow" id="phase-kicker"></div><h2 id="phase-title"></h2><p id="phase-intro"></p></div>
+      <div class="gate" id="gate"></div>
+    </section>
+    <details class="course-note">
+      <summary>Sheet list discrepancy <span>38 in the outline · 39 in the lectures</span></summary>
+      <p>The outline lists A100 as Proposed and A101 as optional Existing. Studio Weeks 9–10 show A100 Existing &amp; Demolition and A101 Proposed as required. Week 10 also replaces the four A600-series topics with Stair 1, Stair 2, Elevator and Garbage Chute. The planner opens on the requested 38-sheet outline baseline. Use the lecture variant to plan the newer list, and verify the submission list against any written Brightspace clarification.</p>
+      <p><a href="ARCH%203023%20-%20Fall%202026%20Studio%20Outline.pdf#page=22">Outline, pp. 22–24 &amp; 30</a> · <a href="../L/SL%20W9%20-%20Presentation%20Prep%20and%20Construction%20Drawing%20Requirements.pdf#page=15">Studio W9, slides 15 &amp; 18</a> · <a href="../L/SL%20W10%20-%20Site%20Plans%20Floor%20Plans%20and%20Drawing%20Organization.pdf#page=15">Studio W10, slides 5–8 &amp; 15</a></p>
+    </details>
+    <section aria-labelledby="index-heading">
+      <div class="index-head"><div><div class="eyebrow">A-SERIES</div><h2 id="index-heading">Drawing index</h2></div><div class="controls">
+        <label>Sheet list<select id="variant"><option value="outline">38 · Studio Outline</option><option value="lecture">39 · Studio Weeks 9–10</option></select></label>
+        <label>Search sheets<input id="search" type="search" placeholder="A301, elevator, roof…"></label>
+      </div></div>
+      <p id="count" class="count" aria-live="polite"></p>
+      <div id="index"></div>
+    </section>
+  </main>
+  <dialog id="sheet-dialog" aria-labelledby="sheet-title">
+    <div class="dialog-top"><div><div id="sheet-kicker" class="eyebrow"></div><h2 id="sheet-title"></h2></div><button class="text-button close" aria-label="Close sheet">Close ×</button></div>
+    <div id="sheet-weeks" class="mini-weeks" role="group" aria-label="Compare weeks for this sheet"></div>
+    <div class="sheet-detail">
+      <figure class="drawing">
+        <canvas id="drawing" width="840" height="520" role="img"></canvas>
+        <figcaption><span id="drawing-caption"></span><button id="show-all" class="text-button" hidden>Show all features</button></figcaption>
+      </figure>
+      <aside class="detail-copy">
+        <h3 id="task-heading"></h3>
+        <p class="hint">Select a feature to locate it in the example.</p>
+        <div id="features"></div>
+        <details><summary>What should already be there</summary><ul id="prior"></ul></details>
+        <h3>Coordinate with</h3><div id="dependencies" class="dependencies"></div>
+        <h3>Why it matters for marks</h3><p id="marks"></p>
+        <section id="technical" hidden><h3>Drawing decisions</h3><p id="technical-copy"></p></section>
+        <h3>Study references</h3><div id="sheet-sources"></div>
+      </aside>
+    </div>
+  </dialog>
+  <dialog id="sources-dialog" aria-labelledby="sources-title">
+    <div class="dialog-top"><h2 id="sources-title">Method &amp; references</h2><button class="text-button close" aria-label="Close references">Close ×</button></div>
+    <div class="source-copy">
+      <h3>How the work is sequenced</h3>
+      <p>Start from the approved design. Set up the index, authors, common datums and views. Establish the schedules, tags, and assembly and life-safety information early so dependent views can use them. Print a coordinated set for markup, resolve discrepancies, and proof the issued PDF. This is an ARCH 3023 adaptation of professional progress reviews. The specific weekly drawing targets are planning checkpoints; the marked deliverables come from the course.</p>
+      <p><strong>Start in Week 10.</strong> Agree who owns every sheet, confirm the common plan crops and model datums, and get the site and A200 plans furthest along. That geometry drives the elevation openings, section cuts, life-safety paths and ceiling layouts. Studio Week 10 prioritizes these base drawings.</p>
+      <ul>
+        <li><a href="https://chop.raic.ca/en/chapter-6.4">RAIC Canadian Handbook of Practice, Chapter 6.4</a> · Production planning, progress documents, cross-references and coordination.</li>
+        <li><a href="https://www.gsa.gov/system/files/2024%20P100%20Submittal%20Matrix.pdf">GSA P100 Submittal Matrix</a> · An example of defined content at intermediate and final construction-document reviews.</li>
+        <li><a href="ARCH%203023%20-%20Fall%202026%20Studio%20Outline.pdf#page=27">Studio Outline, §§ H.6, I–L</a> and <a href="../L/SL%20W9%20-%20Presentation%20Prep%20and%20Construction%20Drawing%20Requirements.pdf#page=32">Studio Week 9, slides 32–33</a> · Milestones, deadlines and rubric.</li>
+      </ul>
+      <h3>Where to find drawing sets</h3>
+      <ul>
+        <li><a href="https://www.ontarioaboriginalhousing.ca/wp-content/uploads/2021/12/Architectural-1953-KENORA-SUPPORTIVE-HOUSING-Issued-For-Tender-2021-12-9_r2.pdf">Kenora Supportive Housing · Two Row Architect · Issued for Tender</a>. Start at the cover index. A-301 includes an east elevation, A-401 has sections, and A-402/A-405 cover wall sections and details.</li>
+        <li><a href="https://hastingscounty.civicweb.net/document/187594/20%20South%20St-%20Arch%20Issued%20for%20Tender.pdf?handle=E64F988BB9C8440FBFDF686E460FDC34">County of Hastings Affordable Housing · Issued for Tender</a>. Useful as a second Ontario housing set to compare drawing organization.</li>
+        <li><a href="https://www.toronto.ca/city-government/planning-development/application-information-centre/">Toronto Application Information Centre</a>. Search by address and look for architectural plans under an active application. Planning drawings are useful for site plans, elevations and massing. For construction details and schedules, start with tender sets.</li>
+        <li>The course identifies the Tridel sample set and the Working Drawing Checklist (Studio W9, slide 34). Look for them in the course resources.</li>
+      </ul>
+      <p>Each sheet includes an original schematic snapshot, with features added and highlighted as the weeks advance. Real project references are linked by sheet number. The examples show the information to communicate in Revit. Dimensions, materials and ratings come from your project and its sources.</p>
+      <h3>Final PDF proof · Week 15</h3>
+      <p>Correct the Week 14 markup first. Proof the final PDF at Arch D for graphics and legibility (/10), detail level (/10), design function (/10), detailing (/5) and integration (/5). Then check A003 assembly legends (/5), A500 wall sections and details (/5), and A010 life safety plus A700 reflected ceiling plans (/10). These are set-wide rubric marks.</p>
+    </div>
+  </dialog>
+  <footer class="wrap footer">ARCH 3023 · 500 MacPherson Avenue</footer>
+</body>
+</html>
